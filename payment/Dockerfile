@@ -1,4 +1,4 @@
-FROM python:3.0
+FROM python:3.13
 EXPOSE 8080
 WORKDIR /opt/server
 COPY payment.ini .
