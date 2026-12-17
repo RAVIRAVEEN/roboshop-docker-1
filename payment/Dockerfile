@@ -14,4 +14,4 @@ ENV CART_HOST=cart \
      AMQP_USER=roboshop \
      AMQP_PASS=roboshop123  
 
-     CMD ["/usr/local/bin/uwsgi", "--ini", "/app/payment.ini"]
+     CMD ["/bin/uwsgi", "--ini", "payment.ini"]
