@@ -3,7 +3,7 @@ EXPOSE 8080
 WORKDIR /opt/server
 COPY payment.ini .
 COPY payment.py .
-COPY rabbitmq .
+COPY rabbitmq.py .
 COPY requirements.txt .
 RUN pip3 install -r requirements.txt
 ENV CART_HOST=cart \
