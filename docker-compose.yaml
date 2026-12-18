@@ -2,6 +2,63 @@ services:
   mongodb:
    container_name: mongodb
    image: mongodb:v1
+  mysql:
+   container_name: mysql
+   image: mysql:v1 
+  redis:
+   container_name: redis
+   image: redis 
+
+  rabbitmq:
+   container_name: rabbitmq
+   image: rabbitmq:3
+   environment:
+    - RBBITMQ_DEFAULT_USER= roboshop
+    - RABBITMQ_DEFAULT_PASS=roboshop123
+  catalogue:
+   container_name: catalogue
+   image: container:v1 
+   depends_on:
+   - mongodb
+  user:
+   container_name: user 
+   image: user:v1 
+   depends_on:
+   - redis
+   - mongodb
+  cart: 
+   container_name: cart 
+   image: cart:v1 
+   depends_on:
+   - redis
+   - catalogue
+  shipping:
+   container_name: shipping
+   image: shipping:v1 
+   depends_on:
+   - mysql 
+   - cart 
+
+  payment: 
+    container_name: payment
+    image: payment:v1
+    depends_on:
+    - rabbitmq
+    - cart 
+    - user 
+
+  frontend:
+   container_name: frontend
+   image: frontend:v1 
+   depends_on:
+   - catalogue
+   - cart
+   - user
+   - payment
+   - shipping
+   ports:
+     - "80:80"
+
 
 networks:
   default:
