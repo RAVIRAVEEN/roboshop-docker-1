@@ -1,10 +1,10 @@
 services:
   mongodb:
    container_name: mongodb
-   image: mongodb:v1
+   image: raveenravi/mongodb:v1 
   mysql:
    container_name: mysql
-   image: mysql:v1 
+   image: raveenravi/mysql:v1 
   redis:
    container_name: redis
    image: redis 
