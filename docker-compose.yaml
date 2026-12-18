@@ -1,0 +1,12 @@
+services:
+  mongodb:
+   container_name: mongodb
+   image: mongodb:v1
+networks:
+  default:
+    name: roboshop
+    driver: bridge
+    external: true #if you already created the docker network manually
+  ports:
+   - "27017"
+
