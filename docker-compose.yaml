@@ -14,7 +14,7 @@ services:
    image: rabbitmq:3
    environment:
     - RBBITMQ_DEFAULT_USER= roboshop
-    - RABBITMQ_DEFAULT_PASS=roboshop123
+    - RABBITMQ_DEFAULT_PASS= roboshop123
   catalogue:
    container_name: catalogue
    image: raveenravi/catalogue:v1 
