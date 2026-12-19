@@ -1,47 +1,59 @@
 services:
   mongodb:
    container_name: mongodb
-   image: raveenravi/mongodb:v1 
+   image: mongodb:v1 
+   volumes:
+     - /data/db
   mysql:
    container_name: mysql
-   image: raveenravi/mysql:v1 
+   image: mysql:v1 
+   volumes:
+     - var/lib/mysql
   redis:
    container_name: redis
    image: redis 
+   volumes:
+     - /data
 
   rabbitmq:
-   container_name: rabbitmq
-   image: rabbitmq:3
-   environment:
-    - RBBITMQ_DEFAULT_USER= roboshop
-    - RABBITMQ_DEFAULT_PASS= roboshop123
+      image: rabbitmq:3-management
+      container_name: rabbitmq
+      volumes:
+        - /var/lib/rabbitmq
+      environment:
+        RABBITMQ_DEFAULT_USER: roboshop
+        RABBITMQ_DEFAULT_PASS: roboshop123
+      ports:
+        - "5672:5672"
+        - "15672:15672"
+
   catalogue:
    container_name: catalogue
-   image: raveenravi/catalogue:v1 
+   image: catalogue:v1 
    depends_on:
    - mongodb
   user:
    container_name: user 
-   image: raveenravi/user:v1 
+   image: user:v1 
    depends_on:
    - redis
    - mongodb
   cart: 
    container_name: cart 
-   image: raveenravi/cart:v1 
+   image: cart:v1 
    depends_on:
    - redis
    - catalogue
   shipping:
    container_name: shipping
-   image: raveenravi/shipping:v1 
+   image: shipping:v1 
    depends_on:
    - mysql 
    - cart 
 
   payment: 
     container_name: payment
-    image: raveenravi/payment:v1 
+    image: payment:v1 
     depends_on:
     - rabbitmq
     - cart 
@@ -49,7 +61,7 @@ services:
 
   frontend:
    container_name: frontend
-   image:  raveenravi/frontend:v1 
+   image:  frontend:v1 
    depends_on:
    - catalogue
    - cart
@@ -66,4 +78,8 @@ networks:
     driver: bridge
     external: false  # true if you already created the docker network manually
   
-
+volumes:
+  mongodb:
+  mysql:
+  rabbitmq:
+  redis:
