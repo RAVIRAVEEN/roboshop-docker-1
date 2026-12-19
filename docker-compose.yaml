@@ -3,7 +3,7 @@ services:
    container_name: mongodb
    image: mongodb:v1 
    volumes:
-     - /data/db
+     - mongodb:/data/db
   mysql:
    container_name: mysql
    image: mysql:v1 
@@ -13,13 +13,13 @@ services:
    container_name: redis
    image: redis 
    volumes:
-     - /data
+     - redis:/data
 
   rabbitmq:
       image: rabbitmq:3-management
       container_name: rabbitmq
       volumes:
-        - /var/lib/rabbitmq
+        - rabbitmq:/var/lib/rabbitmq
       environment:
         RABBITMQ_DEFAULT_USER: roboshop
         RABBITMQ_DEFAULT_PASS: roboshop123
